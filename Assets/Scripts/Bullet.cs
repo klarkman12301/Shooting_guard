@@ -19,7 +19,6 @@ public class Bullet : MonoBehaviour
         Destroy(gameObject, lifeTime);
     }
 
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Enemy"))
@@ -28,7 +27,12 @@ public class Bullet : MonoBehaviour
 
             if (enemy != null)
             {
-                enemy.TakeDamage(25);
+                PlayerStats playerStats = FindFirstObjectByType<PlayerStats>();
+
+                if (playerStats != null)
+                {
+                    enemy.TakeDamage(playerStats.GetDamage());
+                }
             }
 
             Destroy(gameObject);
